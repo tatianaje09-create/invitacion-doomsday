@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Delan Rivera: misión del sábado</title>
+<meta name="claude:search" content="Invitación animada en video para Delan Rivera a ver Avengers: Doomsday el sábado. Intro cinematográfica con grieta de luz, título que se estrella, cuenta regresiva y botón para aceptar la misión. Estilo película de superhéroes, oscuro con verde y latón.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Invitación animada para Delan Rivera: este sábado, Avengers: Doomsday en pantalla gigante 3D y 4DX.">
+<meta name="theme-color" content="#06080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--void:#06080a;--doom:#2c6b57;--brass:#d2a65a;--bone:#ece6d6;--ember:#c4472f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--void);color:var(--bone);font-family:'Spectral',Georgia,serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.stage{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+.scene{position:absolute;inset:0;display:grid;place-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .6s}
+.scene.on{opacity:1;visibility:visible}
+.term{font-family:'Courier New',monospace;font-size:clamp(14px,4vw,20px);color:var(--brass);line-height:2;text-align:left}
+.term b{color:var(--bone);font-weight:400}
+.cur{display:inline-block;width:.6em;height:1em;background:var(--brass);vertical-align:-2px;animation:bl .7s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+svg.crack{position:absolute;inset:0;width:100%;height:100%}
+.crack path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;filter:drop-shadow(0 0 8px var(--doom)) drop-shadow(0 0 22px var(--doom))}
+#s2.on .crack path{animation:dr 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.flash{position:fixed;inset:0;background:radial-gradient(circle,#fff,var(--doom) 60%,transparent);opacity:0;pointer-events:none}
+.flash.go{animation:fl 1s ease-out}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.shake{animation:sh .5s linear 2}
+@keyframes sh{20%{transform:translate(-6px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,5px)}}
+.pre{font-family:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;font-weight:700;letter-spacing:.5em;font-size:clamp(16px,5vw,26px);color:var(--brass);margin-bottom:6px}
+.title{font-family:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;font-weight:900;font-size:clamp(54px,17vw,150px);line-height:.9;letter-spacing:.02em;display:flex;justify-content:center}
+.title span{display:inline-block;opacity:0;transform:scale(5) translateY(-40px);color:var(--bone);text-shadow:0 0 30px var(--doom),0 4px 0 #000}
+#s3.on .title span{animation:sl .5s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--i)*.09s + .3s)}
+@keyframes sl{to{opacity:1;transform:none}}
+.sub{margin-top:22px;font-size:clamp(18px,5vw,28px);font-style:italic;opacity:0}
+#s3.on .sub{animation:fi 1s 1.6s forwards}
+@keyframes fi{to{opacity:1}}
+.card{max-width:520px;margin:auto}
+.card h2{font-family:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;font-weight:900;font-size:clamp(48px,15vw,110px);line-height:.95;color:var(--brass)}
+.card p{margin:14px 0;font-size:clamp(17px,4.6vw,22px);line-height:1.5}
+.cd{display:flex;gap:12px;justify-content:center;margin:20px 0}
+.cd div{min-width:64px;padding:10px 6px;border:1px solid var(--doom);border-radius:4px;background:rgba(44,107,87,.15)}
+.cd b{display:block;font-family:'Big Shoulders Display',Impact,sans-serif;font-size:34px;font-weight:800}
+.cd small{font-size:12px;color:var(--brass)}
+button{font:inherit;cursor:pointer;color:var(--void);background:var(--brass);border:0;border-radius:3px;padding:14px 28px;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:22px;letter-spacing:.12em;box-shadow:0 0 0 0 var(--brass);animation:pu 2s infinite}
+button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+@keyframes pu{70%{box-shadow:0 0 0 18px rgba(210,166,90,0)}}
+.re{display:block;margin:18px auto 0;background:none;color:var(--bone);opacity:.6;font-size:16px;padding:6px;animation:none}
+.gate{position:fixed;inset:0;z-index:10;background:var(--void);display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;font-size:clamp(17px,4.6vw,22px)}
+.mute{position:fixed;top:12px;right:12px;z-index:11;background:none;color:var(--bone);font-size:22px;padding:8px;box-shadow:none;animation:none;opacity:.7}
+#s4{place-content:safe center;overflow-y:auto}
+@media (min-width:900px){.card{max-width:640px}}
+@media (max-height:520px){.card h2{font-size:44px}.card p{margin:8px 0}.cd{margin:10px 0}.cd b{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title span,.sub{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="stage" id="stage">
+  <div class="scene" id="s1"><div class="term"><div>&gt; transmisión interceptada…</div><div>&gt; destinatario: <b id="who"></b><span class="cur"></span></div></div></div>
+  <div class="scene" id="s2"><svg class="crack" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><path d="M205 -10 L190 90 L222 170 L180 270 L230 360 L196 450 L240 540 L200 640 L215 810"/><path d="M222 170 L270 200 L300 260 M180 270 L130 300 L110 380 M230 360 L290 390 L320 470 M196 450 L150 500 L140 580" style="stroke-width:1.5"/></svg></div>
+  <div class="scene" id="s3"><div class="pre">AVENGERS</div><div class="title" id="t"></div><div class="sub">Delan Rivera, el multiverso te necesita.</div></div>
+  <div class="scene" id="s4"><div class="card">
+    <h2>Este sábado</h2>
+    <p>Hay una misión y solo tú puedes acompañarme: ver <em>Avengers: Doomsday</em> en pantalla gigante, 3D y 4DX. Las sillas se mueven y sientes el viento y cada explosión.</p>
+    <div class="cd" id="cd" aria-live="off"></div>
+    <p>Hora y lugar, te los confirmo.</p>
+    <button id="ok">ACEPTAR LA MISIÓN</button>
+    <button class="re" id="re">ver de nuevo</button>
+  </div></div>
+</div>
+<div class="flash" id="fl"></div>
+<button class="mute" id="mu" aria-label="Silenciar sonido">🔊</button>
+<div class="gate" id="gate"><p>Delan Rivera, tienes un mensaje.</p><button id="go">ABRIR TRANSMISIÓN</button></div>
+<script>
+const $=id=>document.getElementById(id),scenes=['s1','s2','s3','s4'].map($);
+const show=n=>scenes.forEach((s,i)=>s.classList.toggle('on',i===n));
+const t=$('t');t.innerHTML=[...'DOOMSDAY'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* partículas */
+const cv=$('c'),x=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+const mk=(px,py,burst)=>({x:px,y:py,vx:burst?(Math.random()-.5)*9:(Math.random()-.5)*.3,vy:burst?(Math.random()-.8)*9:-Math.random()*.8-.2,r:Math.random()*2+.5,l:burst?1:Math.random(),b:burst,c:Math.random()<.2?'196,71,47':'210,166,90'});
+for(let i=0;i<70;i++)P.push(mk(Math.random()*innerWidth,Math.random()*innerHeight));
+function burst(px,py){for(let i=0;i<90;i++)P.push(mk(px,py,true))}
+(function loop(){x.clearRect(0,0,W,H);
+ P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.b){p.vy+=.15;p.l-=.012}else if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+  x.fillStyle=`rgba(${p.c},${p.b?p.l:.35*p.l+.15})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
+ P=P.filter(p=>!p.b||p.l>0);requestAnimationFrame(loop)})();
+/* sonido (sintetizado, sin archivos) */
+let AC,master,muted=false;
+let bus;
+function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.7;const len=AC.sampleRate*3,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5)}const cvb=AC.createConvolver();cvb.buffer=ir;const wet=AC.createGain();wet.gain.value=.45;master.connect(AC.destination);master.connect(cvb);cvb.connect(wet);wet.connect(AC.destination);bus=AC.createGain();bus.connect(master)}
+function newBus(){if(bus){const b=bus;b.gain.setTargetAtTime(0,AC.currentTime,.15);setTimeout(()=>b.disconnect(),1500)}bus=AC.createGain();bus.connect(master)}
+const S=f=>{if(AC)f()};
+function tone(f,t0,d,type,v,f2){const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,n+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+t0+d);g.gain.setValueAtTime(v,n+t0);g.gain.exponentialRampToValueAtTime(.001,n+t0+d);o.connect(g);g.connect(bus);o.start(n+t0);o.stop(n+t0+d+.05)}
+function noise(t0,d,v,f1,f2){const n=AC.currentTime,len=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,len,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<len;i++)a[i]=Math.random()*2-1;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(f1,n+t0);f.frequency.exponentialRampToValueAtTime(f2,n+t0+d);g.gain.setValueAtTime(v,n+t0);g.gain.exponentialRampToValueAtTime(.001,n+t0+d);s.connect(f);f.connect(g);g.connect(bus);s.start(n+t0)}
+const blip=()=>{};
+const rumble=()=>{noise(0,1.7,.4,300,50);tone(48,0,1.7,'sine',.35,30)};
+const boom=()=>{tone(110,0,1.3,'sine',.7,28);noise(0,1,.6,3000,80)};
+const hit=()=>{tone(80,0,.6,'sine',.4,45);noise(0,.15,.15,1200,200)};
+const drone=()=>{};
+function pad(fs,t0,d,v,cut){const n=AC.currentTime+t0;fs.forEach(f=>[-7,7].forEach(c=>{const o=AC.createOscillator(),fl=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=c;fl.type='lowpass';fl.frequency.setValueAtTime(250,n);fl.frequency.linearRampToValueAtTime(cut,n+d*.6);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v/fs.length/2,n+d*.45);g.gain.linearRampToValueAtTime(0,n+d);o.connect(fl);fl.connect(g);g.connect(bus);o.start(n);o.stop(n+d+.1)}))}
+function score(){
+ pad([73.4,110,146.8,174.6],0,2.7,.32,1500);pad([55],0,2.7,.25,300);
+ for(let i=0;i<4;i++)tone(60,.4+i*.9,.5,'sine',.3,38);
+ for(let i=0;i<12;i++)tone(70,3.3+i*.14,.3,'sine',.1+i*.02,45);
+ pad([116.5,174.6,233.1,293.7],2.6,2.5,.32,1800);pad([87.3,130.8,174.6,261.6,349.2],5,2.5,.36,2000);
+ pad([98,146.8,196,233.1],7.4,2.5,.32,1800);
+ pad([110,164.8,220,277.2,329.6],9.8,2.4,.34,2200);
+ pad([73.4,146.8,220,293.7,370],12.2,9,.36,2600);
+ 
+ pad([293.7],.2,2.4,.26,3000);pad([349.2],2.8,2.3,.26,3000);pad([440],5.2,2.2,.28,3000);pad([392],7.6,2.2,.26,3000);pad([440],10,2,.26,3000);pad([587.3],12.4,4,.28,3500);
+ [0,2.6,5,7.4,9.8,12.2].forEach(t=>tone(55,t,1.4,'sine',.35,38));
+ [7.4,9.8,12.2].forEach(t=>{tone(70,t,.8,'sine',.5,35);noise(t,.3,.2,1500,150)})}
+const chime=()=>{pad([146.8,220,293.7,370],0,2.5,.25,2600);hit();noise(0,.8,.3,4000,300)};
+$('mu').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:.7;$('mu').textContent=muted?'🔇':'🔊'};
+$('go').onclick=()=>{initAudio();AC.resume();$('gate').remove();play()};
+/* secuencia */
+let T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));
+function typeName(){const w=$('who'),n='Delan Rivera';w.textContent='';[...n].forEach((c,i)=>at(1100+i*90,()=>{w.textContent+=c;S(blip)}))}
+function flash(){const f=$('fl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+function play(){T.forEach(clearTimeout);T=[];
+ if(reduce){show(3);return}
+ show(0);typeName();S(()=>{newBus();score()});
+ at(3300,()=>{show(1);S(rumble);$('stage').classList.add('shake')});
+ at(5000,()=>{flash();S(boom);$('stage').classList.remove('shake');show(2)});
+ at(5300,()=>S(drone));[...'DOOMSDAY'].forEach((_,i)=>at(5350+i*90,()=>S(hit)));
+ at(9600,()=>{show(3);S(drone)})}
+/* cuenta regresiva hasta el sábado 19 dic 2026 */
+const goal=new Date(2026,11,19,0,0,0);
+function tick(){let d=goal-new Date();const e=$('cd');
+ if(d<=0){e.innerHTML='<b style="font-size:30px;font-family:inherit">¡Es hoy!</b>';return}
+ const v=[[864e5,'días'],[36e5,'horas'],[6e4,'min'],[1e3,'seg']];
+ e.innerHTML=v.map(([m,l])=>{const n=Math.floor(d/m);d-=n*m;return `<div><b>${String(n).padStart(2,'0')}</b><small>${l}</small></div>`}).join('')}
+tick();setInterval(tick,1000);
+$('ok').onclick=e=>{const r=e.target.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);flash();S(chime);
+ e.target.style.animation='none';e.target.textContent='MISIÓN ACEPTADA · NOS VEMOS EL SÁBADO'};
+$('re').onclick=()=>{$('ok').textContent='ACEPTAR LA MISIÓN';$('ok').style.animation='';play()};
+</script>
+</body>
+</html>
